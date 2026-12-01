@@ -1765,7 +1765,7 @@ function novoForm(tipo){
     fotos:[], removidas:[], planoId: paPadrao(),
     rapido: tipo !== 'dss', rac:[], titulo:''
   };
-  if (F.rapido){ F.categoria = 'desvio'; F.subtipo = 'Condição insegura'; F.resultado = 'notificacao'; F.prazo = addDias(hojeISO(), 1); }
+  if (F.rapido){ F.categoria = 'desvio'; F.subtipo = 'Condição insegura'; F.resultado = 'notificacao'; F.prazo = ''; }
   desenharForm();
 }
 function editarForm(r){
@@ -1899,7 +1899,7 @@ function desvioHTML(f){
   <div class="fsec dv"><h3>Fotos</h3><p class="muted" style="margin:0;font-size:13px">Até 20 fotos. A legenda aparece embaixo de cada foto no PDF.</p>${fotosHTML(f.fotos, 'reg', 20)}</div>
   <div class="fsec dv"><h3>O que deve ser feito</h3>
     <label class="f">Tratativa<textarea data-k="recomendacoes" rows="3" placeholder="Ex.: aplicar bloqueio e etiqueta, testar energia zero antes de retomar.">${v(f.recomendacoes)}</textarea></label>
-    <label class="f">${esc(R.prazoLabel)}<input type="date" data-k="prazo" value="${v(f.prazo)}"></label>
+    <label class="f">${esc(R.prazoLabel)} <span class="hint">Opcional. Você define</span><input type="date" data-k="prazo" value="${v(f.prazo)}"></label>
     <div class="quick">${[[0,'Hoje'],[1,'24 h'],[2,'48 h'],[7,'7 dias']].map(([n,l]) => `<button type="button" data-prazo="${n}">${l}</button>`).join('')}</div>
     <label class="f">Pontos de melhoria <span class="hint">Opcional</span><textarea data-k="melhorias" rows="2">${v(f.melhorias)}</textarea></label>
   </div>
@@ -2604,7 +2604,7 @@ async function paginaRegistro(doc, r, cf, primeira){
   if (conf && pp){ const t = ppTotais(r); msg = t.equip > 1 ? `${plural(t.equip,'equipamento')} liberados para operação.` : 'Equipamento liberado para operação.'; sub2 = `${t.ok} de ${t.total} itens verificados estão conformes${t.na ? ` e ${t.na} não se aplicam` : ''}. Checklist de pré-partida realizado antes do início da operação.`; }
   else if (conf) msg = 'Inspeção conforme. Nenhuma irregularidade foi encontrada.';
   else if (r.status === 'baixada'){ const np = !r.prazo || r.baixa.data <= r.prazo; msg = `Pendência baixada em ${fmtData(r.baixa.data)} às ${r.baixa.hora}, ${np ? 'dentro do prazo' : 'fora do prazo'}.`; sub2 = `Baixa registrada por ${r.baixa.por || '-'}. ${r.prazo ? 'Prazo original: ' + fmtData(r.prazo) + '.' : 'Correção imediata.'}`; }
-  else if (r.resultado === 'notificacao'){ msg = `Regularizar até ${fmtData(r.prazo)}.`; sub2 = 'O não cumprimento da tratativa no prazo poderá resultar em intervenção ou interdição.'; }
+  else if (r.resultado === 'notificacao'){ msg = r.prazo ? `Regularizar até ${fmtData(r.prazo)}.` : 'Regularizar conforme a tratativa abaixo.'; sub2 = 'O não cumprimento da tratativa no prazo poderá resultar em intervenção ou interdição.'; }
   else if (r.resultado === 'intervencao'){ msg = 'Atividade paralisada para correção imediata.'; sub2 = `A atividade só pode ser retomada após a correção.${r.prazo ? ' Prazo: ' + fmtData(r.prazo) + '.' : ''}`; }
   else if (pp && r.resultado === 'interdicao'){ msg = 'Equipamento NÃO liberado para operação. Interditado até a liberação pela Segurança do Trabalho.'; sub2 = `${plural(ppTotais(r).nc,'item não conforme','itens não conformes')} na pré-partida. Proibido operar até a baixa desta interdição.`; }
   else { msg = `${cat.equip ? 'Equipamento / veículo interditado' : 'Área / atividade interditada'} até a liberação pela Segurança do Trabalho.`; sub2 = `Proibido operar ou utilizar até a baixa desta interdição.${r.prazo ? ' Previsão de liberação: ' + fmtData(r.prazo) + '.' : ''}`; }
@@ -2635,7 +2635,7 @@ async function paginaRegistro(doc, r, cf, primeira){
     secao(c, r.resultado === 'interdicao' ? 'Responsável pela área / equipamento' : 'Notificado');
     grade(c, [
       {l:'Nome', v:n.nome}, {l:'Função', v:n.funcao}, {l:'Empresa / setor', v:n.empresa},
-      {l:R.prazoLabel, v:(r.prazo ? fmtData(r.prazo) : 'Imediato') + (s.k === 'baixada' ? '' : '\n' + s.t), cor:pz},
+      {l:R.prazoLabel, v:(r.prazo ? fmtData(r.prazo) : (r.categoria === 'desvio' ? 'Não definido' : 'Imediato')) + (s.k === 'baixada' ? '' : '\n' + s.t), cor:pz},
     ], 4);
   }
 
@@ -3078,7 +3078,7 @@ document.addEventListener('click', async e => {
   if (d.per){ UI.per = d.per; render(); return; }
   if (d.goto){ UI.tab = 'registros'; Object.assign(UI.f, {per:'tudo', res:'todos', cat:'todas', sit:d.goto, q:''}); render(); window.scrollTo(0,0); return; }
   if (d.ftipo){
-    if (d.ftipo === 'desvio'){ F.tipo = 'inspecao'; if (!F.rapido){ F.rapido = true; F.categoria = 'desvio'; F.subtipo = F.subtipo && CATS.desvio.subs.includes(F.subtipo) ? F.subtipo : 'Condição insegura'; if (F.resultado === 'conforme'){ F.resultado = 'notificacao'; F.prazo = addDias(hojeISO(), 1); } } }
+    if (d.ftipo === 'desvio'){ F.tipo = 'inspecao'; if (!F.rapido){ F.rapido = true; F.categoria = 'desvio'; F.subtipo = F.subtipo && CATS.desvio.subs.includes(F.subtipo) ? F.subtipo : 'Condição insegura'; if (F.resultado === 'conforme'){ F.resultado = 'notificacao'; F.prazo = ''; } } }
     else { F.tipo = d.ftipo; if (d.ftipo === 'inspecao' && F.rapido){ F.rapido = false; F.categoria = ''; F.subtipo = ''; } }
     desenharForm(); return;
   }
@@ -3098,7 +3098,7 @@ document.addEventListener('click', async e => {
   if (d.fres){
     const antes = F.resultado; F.resultado = d.fres;
     const R = RES[d.fres];
-    if (d.fres !== 'conforme' && (antes === 'conforme' || !F.prazo || F.rapido)) F.prazo = addDias(hojeISO(), R.prazoPadrao);
+    if (!F.rapido && d.fres !== 'conforme' && (antes === 'conforme' || !F.prazo)) F.prazo = addDias(hojeISO(), R.prazoPadrao);
     desenharForm(); return;
   }
   if (d.ppset && F){
@@ -3165,7 +3165,7 @@ document.addEventListener('click', async e => {
       const r = S.reg.find(x => x.id === d.id), prox = r && proximoRes[r.resultado];
       if (!prox || !(await confirmar(`${r.numero} não foi resolvido? Vai ser criada uma ${RES[prox].nome.toLowerCase()} e ${r.numero} fica encerrado como escalonado.`))) return;
       try {
-        const novo = Object.assign(clone(r), {id:uid(), numero:proximoNumero(RES[prox].pref), resultado:prox, data:hojeISO(), hora:agoraHM(), prazo: addDias(hojeISO(), RES[prox].prazoPadrao),
+        const novo = Object.assign(clone(r), {id:uid(), numero:proximoNumero(RES[prox].pref), resultado:prox, data:hojeISO(), hora:agoraHM(), prazo:'',
           origem:r.numero, status:'aberta', baixa:null, fotos:[], criadoEm:new Date().toISOString(), atualizadoEm:new Date().toISOString(),
           motivo: r.motivo + `\n\nNão resolvido no prazo da ${RES[r.resultado].nome.toLowerCase()} ${r.numero}.`});
         await salvarReg(novo);
