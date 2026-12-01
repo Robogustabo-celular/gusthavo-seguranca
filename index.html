@@ -162,6 +162,36 @@ input[type=text],input[type=date],input[type=time],input[type=number],input[type
 textarea{min-height:92px;resize:vertical}
 .fsec{background:var(--surface);border-radius:var(--radius-lg);padding:16px;margin-bottom:12px;display:grid;gap:12px}
 .fsec h3{font-size:19px}
+.fsec.dv h3{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.dvres{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+@media (max-width:560px){.dvres{grid-template-columns:1fr}}
+.dvr{--c:var(--brand);position:relative;display:grid;grid-template-columns:auto 1fr;column-gap:12px;row-gap:2px;align-items:center;text-align:left;border:1.5px solid var(--line);background:var(--surface);border-radius:16px;padding:14px;overflow:hidden;font:inherit;color:var(--ink)}
+.dvr::before{content:"";position:absolute;inset:0 auto 0 0;width:5px;background:var(--c)}
+.dvr i{grid-row:span 3;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 14%,var(--surface));color:var(--c)}
+.dvr i svg{width:24px;height:24px}
+.dvr b{font-family:"Barlow Condensed",sans-serif;font-size:21px;line-height:1;color:var(--c)}
+.dvr strong{font-size:14px}
+.dvr span{font-size:12.5px;color:var(--muted);line-height:1.25}
+.dvr[aria-pressed="true"]{border-color:var(--c);background:color-mix(in srgb,var(--c) 9%,var(--surface));box-shadow:0 6px 18px color-mix(in srgb,var(--c) 22%,transparent)}
+.dvr[aria-pressed="true"] i{background:var(--c);color:#fff}
+.dvfluxo{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:12px;color:var(--muted)}
+.dvfluxo span{font-weight:700;color:var(--c);border:1px solid color-mix(in srgb,var(--c) 40%,transparent);border-radius:99px;padding:2px 9px}
+.dvfluxo em{font-style:normal}.dvfluxo em::after{content:" →"}
+.dvrac{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px}
+.dvrac button{display:flex;align-items:center;gap:9px;text-align:left;border:1.5px solid var(--line);background:var(--surface);border-radius:12px;padding:8px 10px;font:inherit;font-size:13px;font-weight:600;line-height:1.15;color:var(--ink);min-height:48px}
+.dvrac b{flex:none;width:30px;height:30px;border-radius:8px;display:grid;place-items:center;background:var(--surface2,#EEF1F4);font-family:"Barlow Condensed",sans-serif;font-size:16px;color:var(--brand)}
+.dvrac button[aria-pressed="true"]{border-color:var(--brand);background:color-mix(in srgb,var(--brand) 8%,var(--surface))}
+.dvrac button[aria-pressed="true"] b{background:var(--brand);color:#fff}
+.dvchips{display:flex;flex-wrap:wrap;gap:6px}
+.dvchips button{border:1.5px solid var(--line);background:var(--surface);border-radius:99px;padding:8px 13px;font:inherit;font-size:13.5px;font-weight:600;color:var(--ink)}
+.dvchips button[aria-pressed="true"]{border-color:var(--brand);background:var(--brand);color:#fff}
+.dvchips.sug button{font-weight:500;font-size:13px;padding:6px 11px;background:var(--surface2,#F4F6F8);border-color:transparent}
+.dvchips.sug button[aria-pressed="true"]{background:var(--accent,#F78300);color:#fff}
+.dvquando{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:8px;align-items:end}
+.dvquando input{min-width:0;width:100%}
+.fsec.dv h3 .hint{font-family:inherit;font-size:13px;font-weight:500;color:var(--muted)}
+.dvquando .btn{min-height:46px}
+.racs{display:flex;flex-wrap:wrap;gap:5px}.racs span{font-size:12px;font-weight:700;border-radius:8px;padding:3px 8px;background:color-mix(in srgb,var(--brand) 10%,var(--surface));color:var(--brand)}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .cats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
 @media (max-width:520px){.cats{grid-template-columns:repeat(2,1fr)}}
@@ -858,7 +888,28 @@ const CATS = {
   epi:{nome:'EPI',sub:'EPI verificado',subs:['Uso geral de EPI','Capacete','Óculos de proteção','Protetor auricular','Luvas','Botina','Respirador / máscara','Cinto paraquedista','Vestimenta / refletivo','Outro'],equip:false,tagPh:'Ex.: CA ou matrícula'},
   condicoes:{nome:'Condições de segurança',sub:'Condição avaliada',subs:['Área de trabalho','Sinalização','Instalações elétricas','Proteção de máquinas','Trabalho em altura','Escavação / talude','Armazenamento','Combate a incêndio','Outro'],equip:false,tagPh:'Ex.: frente 02'},
   documentacao:{nome:'Documentação',sub:'Documento',subs:['ART','Checklist','APR','Permissão de trabalho (PT)','Ordem de serviço','Treinamento / certificado NR','Documento do veículo','Documento do equipamento','Outro'],equip:true,equipLabel:'Referente a (equipamento, atividade ou pessoa)',tagPh:'Ex.: nº do documento'},
+  desvio:{nome:'Desvio de segurança',sub:'Classificação',subs:['Condição insegura','Ato inseguro','5S / organização','EPI','Equipamento / máquina','Veículo','Documentação','Meio ambiente','Outro'],equip:false,tagPh:'Ex.: TAG ou frente'},
 };
+/* RAC da Vale (PNR-000069) */
+const RACS = [
+  {n:1, nome:'Trabalho em altura', sug:['Ausência de cinto paraquedista','Sem ponto de ancoragem','Ausência de guarda-corpo','Escada sem amarração','Andaime sem liberação']},
+  {n:2, nome:'Veículos automotores leves', sug:['Excesso de velocidade','Sem cinto de segurança','Uso de celular dirigindo','Veículo sem checklist','Estacionado de frente']},
+  {n:3, nome:'Equipamentos móveis', sug:['Operador sem autorização','Ausência de giroflex / alarme de ré','Pessoa no raio de ação','Sem calço / freio de estacionamento','Equipamento sem checklist']},
+  {n:4, nome:'Bloqueio, etiquetagem e energia zero', sug:['Ausência de bloqueio','Bloqueio sem etiqueta','Sem teste de energia zero','Cadeado coletivo sem uso','Energia residual não dissipada']},
+  {n:5, nome:'Içamento de cargas', sug:['Pessoa sob carga suspensa','Acessório de içamento danificado','Sem plano de rigger','Área de içamento sem isolamento','Sem cabo-guia']},
+  {n:6, nome:'Espaços confinados', sug:['Entrada sem PET','Sem monitoramento de gases','Ausência de vigia','Sem plano de resgate']},
+  {n:7, nome:'Proteção de máquinas', sug:['Ausência de proteção fixa','Parte móvel exposta','Proteção removida','Botão de emergência inoperante','Cabo de emergência (trip) inoperante']},
+  {n:8, nome:'Atividades no terreno', sug:['Talude instável','Borda sem leira','Escavação sem escoramento','Material solto em altura']},
+  {n:9, nome:'Explosivos', sug:['Área de detonação sem isolamento','Armazenamento inadequado','Pessoa não autorizada']},
+  {n:10, nome:'Trabalho com eletricidade', sug:['Fiação exposta','Painel aberto / sem trava','Extensão improvisada','Sem aterramento','Sem EPI para eletricidade']},
+  {n:11, nome:'Metais líquidos', sug:['Sem vestimenta aluminizada','Área sem isolamento']},
+  {n:12, nome:'Trabalho a quente', sug:['Sem permissão de trabalho a quente','Sem extintor próximo','Material inflamável próximo','Ausência de vigia de fogo']},
+  {n:13, nome:'Abertura de linhas e equipamentos', sug:['Linha pressurizada','Sem drenagem / despressurização','Sem identificação da linha']},
+];
+const racNome = n => { const x = RACS.find(r => r.n === +n); return x ? `RAC ${String(x.n).padStart(2,'0')} · ${x.nome}` : ''; };
+const racTxt = l => (l || []).map(racNome).filter(Boolean).join('; ');
+const DESVIO_SUG = ['Ausência de sinalização','Área sem isolamento','Falta de organização (5S)','Sem EPI adequado','Vazamento de óleo','Material em local inadequado','Piso escorregadio','Extintor obstruído'];
+const proximoRes = {notificacao:'intervencao', intervencao:'interdicao'};
 const PP_GRUPOS = [
   {id:'prot', nome:'Proteções e partes móveis', itens:[
     {id:'p1', t:'Proteções fixas de polias, correias e acoplamentos instaladas'},
@@ -1103,7 +1154,7 @@ const capaFoto = r => (r.fotos && r.fotos[0]) || (r.categoria === 'pre_partida' 
 
 const RES = {
   conforme:{nome:'Conforme',plural:'Conformes',doc:'Relatório de inspeção',pref:'INS',cor:'ok',desc:'Nenhuma irregularidade'},
-  notificacao:{nome:'Notificação',plural:'Notificações',doc:'Notificação de segurança',pref:'NOT',cor:'notif',desc:'Prazo para se adequar',prazoLabel:'Prazo para adequação',acao:'Dar baixa',prazoPadrao:3},
+  notificacao:{nome:'Notificação',plural:'Notificações',doc:'Notificação de segurança',pref:'NOT',cor:'notif',desc:'Prazo para se adequar',prazoLabel:'Prazo para adequação',acao:'Dar baixa',prazoPadrao:1},
   intervencao:{nome:'Intervenção',plural:'Intervenções',doc:'Registro de intervenção',pref:'INV',cor:'interv',desc:'Atividade parada para correção imediata',prazoLabel:'Prazo para correção',acao:'Dar baixa',prazoPadrao:0},
   interdicao:{nome:'Interdição',plural:'Interdições',doc:'Termo de interdição',pref:'ITD',cor:'interd',desc:'Bloqueado até a liberação',prazoLabel:'Previsão de liberação',acao:'Liberar e dar baixa',prazoPadrao:2},
 };
@@ -1129,6 +1180,7 @@ const corClasse = r => r.tipo === 'dss' ? 'c-dss' : 'c-' + RES[r.resultado].cor;
 const listrada = r => r.tipo !== 'dss' && (r.resultado === 'interdicao' || situacao(r).k === 'vencida');
 function tituloReg(r){
   if (r.tipo === 'dss') return r.assunto || 'DSS';
+  if (r.titulo) return [r.titulo, r.local].filter(Boolean).join(' / ');
   const c = CATS[r.categoria];
   return [c?.nome, r.subtipo, r.tag].filter(Boolean).join(' / ');
 }
@@ -1642,6 +1694,11 @@ function abrirDetalhe(id, silencioso){
     if (r.descricao) corpo += `<section class="dsec"><h4>Resumo do que foi abordado</h4><div class="txt">${esc(r.descricao)}</div></section>`;
   } else {
     corpo += kv([['Inspeção', cat.nome],[cat.sub, r.subtipo],['TAG / identificação', r.tag], cat.equip ? [cat.equipLabel, r.equipamento] : null, r.operador ? ['Operador', r.operador] : null, r.horimetro ? ['Horímetro / KM', r.horimetro] : null, r.turno ? ['Turno', r.turno] : null,['Local / área', r.local],['Data e horário', `${fmtData(r.data)} às ${r.hora}`],['Técnico(s)', nomesInsp(r), true]]);
+    if (r.titulo || (r.rac || []).length || r.origem){
+      corpo += `<section class="dsec"><h4>Desvio</h4>${r.titulo ? `<div style="font-family:'Barlow Condensed',sans-serif;font-size:22px;font-weight:700;line-height:1.1;margin-bottom:6px">${esc(r.titulo)}</div>` : ''}
+        ${(r.rac || []).length ? `<div class="racs">${r.rac.map(n => `<span>${esc(racNome(n))}</span>`).join('')}</div>` : ''}
+        ${r.origem ? `<p class="muted" style="margin:8px 0 0;font-size:13px">Escalonado de ${esc(r.origem)}, que não foi resolvido no prazo.</p>` : ''}</section>`;
+    }
     if (r.resultado !== 'conforme'){
       const n = r.notificado || {};
       corpo += `<section class="dsec"><h4>${r.resultado === 'interdicao' ? 'Responsável pela área / equipamento' : 'Notificado'}</h4>${kv([['Nome', n.nome],['Função', n.funcao],['Empresa / setor', n.empresa, true],[R.prazoLabel, r.prazo ? fmtData(r.prazo) : 'Sem prazo']])}</section>`;
@@ -1671,7 +1728,7 @@ function abrirDetalhe(id, silencioso){
     if (r.descricao) corpo += `<section class="dsec"><h4>Descrição da inspeção</h4><div class="txt">${esc(r.descricao)}</div></section>`;
     const bloco = (t, x, cor) => x ? `<section class="dsec"><h4>${t}</h4><div class="txt" style="border-left:4px solid var(--${cor})">${esc(x)}</div></section>` : '';
     if (r.resultado === 'conforme') corpo += bloco('O que está conforme', r.conformidades || 'Todos os itens verificados estão em conformidade.', 'ok');
-    else corpo += bloco('Irregularidade constatada', r.motivo, R.cor) + bloco('Tratativa', r.recomendacoes, 'interv');
+    else corpo += bloco(r.categoria === 'desvio' ? 'O que aconteceu' : 'Irregularidade constatada', r.motivo, R.cor) + bloco('Tratativa', r.recomendacoes, 'interv');
     corpo += bloco('Pontos de melhoria', r.melhorias, 'brand');
   }
   if (r.fotos && r.fotos.length) corpo += `<section class="dsec"><h4>Fotos</h4>${galeria(r.fotos)}</section>`;
@@ -1684,6 +1741,7 @@ function abrirDetalhe(id, silencioso){
   corpo += `<div class="actions" style="margin-top:18px">
     <button class="btn" data-act="editar" data-id="${r.id}">Editar</button>
     ${r.status === 'baixada' ? `<button class="btn" data-act="reabrir" data-id="${r.id}">Reabrir</button>` : `<span></span>`}
+    ${pendente(r) && proximoRes[r.resultado] ? `<button class="btn" data-act="escalar" data-id="${r.id}" style="grid-column:1/-1;border-color:var(--${RES[proximoRes[r.resultado]].cor});color:var(--${RES[proximoRes[r.resultado]].cor})">Não resolveu: escalar para ${RES[proximoRes[r.resultado]].nome.toLowerCase()}</button>` : ''}
     <button class="btn danger" data-act="excluir" data-id="${r.id}" style="grid-column:1/-1">Excluir registro</button></div>`;
   const rodape = `<div class="actions" style="margin:0">
     <button class="btn ${pendente(r) ? '' : 'pri'}" data-act="pdf" data-id="${r.id}" ${pendente(r) ? '' : 'style="grid-column:1/-1"'}>${icoPDF()} Gerar PDF</button>
@@ -1704,8 +1762,10 @@ function novoForm(tipo){
     colaborador:'', funcao:'', equipe:1, treinamentos:[], treinoObs:'',
     modalidade:'dss', assunto:'', participantes:5,
     inspetores: (c.inspetores||[]).slice(0,1).map(i => i.id),
-    fotos:[], removidas:[], planoId: paPadrao()
+    fotos:[], removidas:[], planoId: paPadrao(),
+    rapido: tipo !== 'dss', rac:[], titulo:''
   };
+  if (F.rapido){ F.categoria = 'desvio'; F.subtipo = 'Condição insegura'; F.resultado = 'notificacao'; F.prazo = addDias(hojeISO(), 1); }
   desenharForm();
 }
 function editarForm(r){
@@ -1714,6 +1774,7 @@ function editarForm(r){
   const cat = CATS[F.categoria];
   if (cat && F.subtipo && !cat.subs.includes(F.subtipo)){ F.subOutro = F.subtipo; F.subtipo = 'Outro'; }
   if (!Array.isArray(F.inspetores)) F.inspetores = [];
+  F.rapido = F.categoria === 'desvio'; if (!Array.isArray(F.rac)) F.rac = []; if (F.titulo == null) F.titulo = '';
   if (!F.notificado) F.notificado = {nome:'', funcao:'', empresa:''};
   if (!F.checklist || typeof F.checklist !== 'object') F.checklist = {};
   if (!Array.isArray(F.ppEquip) || !F.ppEquip.length){
@@ -1805,16 +1866,64 @@ function inspChecks(sel){
   const c = cfg();
   return `<div class="checks">${(c.inspetores||[]).map(i => `<label class="check"><input type="checkbox" data-insp="${esc(i.id)}" ${sel.includes(i.id) ? 'checked' : ''}><span>${esc(i.nome)}<small>${esc(i.cargo)}</small></span></label>`).join('')}</div>`;
 }
+function desvioHTML(f){
+  const v = k => esc(k);
+  const RESD = [
+    ['notificacao','Notificação','Resolver em até 24 h','Se não resolver no prazo, vira intervenção.','M12 8v5m0 3.5v.5M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z'],
+    ['intervencao','Intervenção','Parar para adequar','A atividade para até corrigir. Se não resolver, vira interdição.','M8 5v14M16 5v14'],
+    ['interdicao','Interdição','Bloqueado até liberar','Proibido operar ou usar até a liberação da Segurança.','M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18Zm-6.4 2.6 12.8 12.8'],
+  ];
+  const sug = f.rac.length ? [...new Set(f.rac.flatMap(n => (RACS.find(r => r.n === n) || {}).sug || []))] : DESVIO_SUG;
+  const R = RES[f.resultado] || RES.notificacao;
+  return `
+  <div class="fsec dv"><h3>Qual registro?</h3>
+    <div class="dvres">${RESD.map(([k, n, t, d, ico]) => `<button type="button" class="dvr" style="--c:var(--${RES[k].cor})" data-fres="${k}" aria-pressed="${f.resultado === k}">
+      <i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="${ico}"/></svg></i>
+      <b>${n}</b><strong>${t}</strong><span>${d}</span></button>`).join('')}</div>
+    <div class="dvfluxo" aria-label="Escalonamento"><span style="--c:var(--notif)">Notificação</span><em>não resolveu</em><span style="--c:var(--interv)">Intervenção</span><em>não resolveu</em><span style="--c:var(--interd)">Interdição</span></div>
+  </div>
+  <div class="fsec dv"><h3>Associar a RAC <span class="hint">Opcional. Toque em uma ou mais</span></h3>
+    <div class="dvrac">${RACS.map(r => `<button type="button" data-frac="${r.n}" aria-pressed="${f.rac.includes(r.n)}"><b>${String(r.n).padStart(2,'0')}</b><span>${esc(r.nome)}</span></button>`).join('')}</div>
+  </div>
+  <div class="fsec dv"><h3>Classificação</h3>
+    <div class="dvchips">${CATS.desvio.subs.map(c => `<button type="button" data-fclass="${esc(c)}" aria-pressed="${f.subtipo === c}">${esc(c)}</button>`).join('')}</div>
+  </div>
+  <div class="fsec dv"><h3>O que aconteceu</h3>
+    <label class="f">Título do desvio<input type="text" data-k="titulo" value="${v(f.titulo)}" placeholder="Ex.: Ausência de bloqueio" maxlength="90"></label>
+    <div class="dvchips sug">${sug.map(x => `<button type="button" data-fsug="${esc(x)}" aria-pressed="${f.titulo === x}">${esc(x)}</button>`).join('')}</div>
+    <label class="f">Descrição <span class="hint">O que foi visto, onde e como</span><textarea data-k="motivo" rows="4" placeholder="Ex.: manutenção na correia TC-02 sem cadeado e etiqueta no painel, equipamento energizado.">${v(f.motivo)}</textarea></label>
+    <label class="f">Local / área<input type="text" data-k="local" value="${v(f.local)}" placeholder="Ex.: britagem, peneira, pátio"></label>
+    <div class="dvquando"><label class="f">Data<input type="date" data-k="data" value="${v(f.data)}"></label><label class="f">Horário<input type="time" data-k="hora" value="${v(f.hora)}"></label><button type="button" class="btn" data-agora="1">Agora</button></div>
+    <label class="f">TAG / equipamento <span class="hint">Opcional</span><input type="text" data-k="tag" value="${v(f.tag)}" placeholder="Ex.: TC-02, ESC-03"></label>
+  </div>
+  <div class="fsec dv"><h3>Fotos</h3><p class="muted" style="margin:0;font-size:13px">Até 20 fotos. A legenda aparece embaixo de cada foto no PDF.</p>${fotosHTML(f.fotos, 'reg', 20)}</div>
+  <div class="fsec dv"><h3>O que deve ser feito</h3>
+    <label class="f">Tratativa<textarea data-k="recomendacoes" rows="3" placeholder="Ex.: aplicar bloqueio e etiqueta, testar energia zero antes de retomar.">${v(f.recomendacoes)}</textarea></label>
+    <label class="f">${esc(R.prazoLabel)}<input type="date" data-k="prazo" value="${v(f.prazo)}"></label>
+    <div class="quick">${[[0,'Hoje'],[1,'24 h'],[2,'48 h'],[7,'7 dias']].map(([n,l]) => `<button type="button" data-prazo="${n}">${l}</button>`).join('')}</div>
+    <label class="f">Pontos de melhoria <span class="hint">Opcional</span><textarea data-k="melhorias" rows="2">${v(f.melhorias)}</textarea></label>
+  </div>
+  <div class="fsec dv"><h3>${f.resultado === 'interdicao' ? 'Responsável pela área / equipamento' : 'Quem foi notificado'} <span class="hint">Opcional</span></h3>
+    <label class="f">Nome<input type="text" data-k="notificado.nome" value="${v(f.notificado.nome)}"></label>
+    <div class="grid2"><label class="f">Função<input type="text" data-k="notificado.funcao" value="${v(f.notificado.funcao)}" placeholder="Ex.: operador"></label>
+    <label class="f">Empresa / setor<input type="text" data-k="notificado.empresa" value="${v(f.notificado.empresa)}"></label></div>
+    <label class="f">Enviar ao plano de ação <span class="hint">A baixa conclui a ação</span><select data-k="planoId"><option value="">Não enviar</option>${PA.planos.map(p => `<option value="${esc(p.id)}" ${p.id === f.planoId ? 'selected' : ''}>${esc(p.nome)}</option>`).join('')}</select></label>
+  </div>
+  <div class="fsec dv"><h3>Técnicos</h3>${inspChecks(f.inspetores)}</div>`;
+}
 function desenharForm(){
   const f = F;
   const v = (k) => esc(k);
   let corpo = '';
   if (f.modo === 'novo'){
     corpo += `<div class="seg" style="margin-bottom:12px" role="group" aria-label="Tipo de registro">
-      <button data-ftipo="inspecao" aria-pressed="${f.tipo==='inspecao'}">Inspeção</button>
-      <button data-ftipo="dss" aria-pressed="${f.tipo==='dss'}">DSS ou pausa de segurança</button></div>`;
+      <button data-ftipo="desvio" aria-pressed="${f.tipo==='inspecao' && f.rapido}">Desvio</button>
+      <button data-ftipo="inspecao" aria-pressed="${f.tipo==='inspecao' && !f.rapido}">Inspeção com checklist</button>
+      <button data-ftipo="dss" aria-pressed="${f.tipo==='dss'}">DSS / pausa</button></div>`;
   }
-  if (f.tipo === 'dss'){
+  if (f.tipo !== 'dss' && f.rapido){
+    corpo += desvioHTML(f);
+  } else if (f.tipo === 'dss'){
     corpo += `<div class="fsec"><h3>Diálogo</h3>
       <div class="seg" role="group"><button data-fmod="dss" aria-pressed="${f.modalidade==='dss'}">DSS</button><button data-fmod="pausa" aria-pressed="${f.modalidade==='pausa'}">Pausa de segurança</button></div>
       <label class="f">Assunto / tema<input type="text" data-k="assunto" value="${v(f.assunto)}" placeholder="Ex.: Uso correto do cinto paraquedista"></label>
@@ -1829,7 +1938,7 @@ function desenharForm(){
   } else {
     const cat = CATS[f.categoria];
     corpo += `<div class="fsec"><h3>O que foi inspecionado</h3>
-      <div class="cats">${Object.entries(CATS).map(([k, c]) => `<button type="button" class="opt" data-fcat="${k}" aria-pressed="${f.categoria===k}">${esc(c.nome)}</button>`).join('')}</div>
+      <div class="cats">${Object.entries(CATS).filter(([k]) => k !== 'desvio').map(([k, c]) => `<button type="button" class="opt" data-fcat="${k}" aria-pressed="${f.categoria===k}">${esc(c.nome)}</button>`).join('')}</div>
       ${cat ? `
         ${f.categoria === 'pre_partida' ? `<label class="f">Turno<select data-k="turno">${['','Manhã','Tarde','Noite','Turno A','Turno B'].map(o => `<option value="${esc(o)}" ${o === (f.turno || '') ? 'selected' : ''}>${o || 'Não informado'}</option>`).join('')}</select></label>` : `
         <label class="f">${esc(cat.sub)}<select data-k="subtipo"><option value="">Selecione…</option>${cat.subs.map(s => `<option ${s===f.subtipo?'selected':''}>${esc(s)}</option>`).join('')}</select></label>
@@ -1873,7 +1982,7 @@ function desenharForm(){
     }
   }
   if (f.modo === 'editar') corpo += `<p class="muted" style="font-size:13px">Número do registro: ${esc(f.numero)}</p>`;
-  const rotulo = f.tipo === 'dss' ? (f.modalidade === 'pausa' ? 'Salvar pausa de segurança' : 'Salvar DSS') : (f.categoria ? 'Salvar ' + RES[f.resultado].nome.toLowerCase() : 'Salvar inspeção');
+  const rotulo = f.tipo === 'dss' ? (f.modalidade === 'pausa' ? 'Salvar pausa de segurança' : 'Salvar DSS') : (f.categoria ? 'Registrar ' + RES[f.resultado].nome.toLowerCase() : 'Salvar inspeção');
   const titulo = f.modo === 'editar' ? 'Editar registro' : 'Novo registro';
   abrirSheet('form', titulo, corpo, `<button class="btn pri block" data-act="form-salvar" ${f.tipo !== 'dss' && !f.categoria ? 'disabled' : ''}>${esc(rotulo)}</button>`);
 }
@@ -1902,7 +2011,12 @@ async function salvarForm(btn){
       if (res.nc && f.resultado === 'conforme') return erro('Há itens não conformes no checklist. Escolha notificação, intervenção ou interdição.');
       if (res.nc && !f.motivo.trim()) f.motivo = ppNaoConformes(un).map(i => `- ${i.t}${i.obs ? ': ' + i.obs : ''}`).join('\n');
     }
-    if (f.resultado !== 'conforme'){
+    if (f.rapido){
+      if (f.resultado === 'conforme') return erro('Escolha notificação, intervenção ou interdição.');
+      if (!(f.titulo || '').trim()) return erro('Dê um título ao desvio. Ex.: Ausência de bloqueio.');
+      if (!f.motivo.trim()) return erro('Descreva o que aconteceu.');
+      if (!f.recomendacoes.trim()) return erro('Descreva o que deve ser feito.');
+    } else if (f.resultado !== 'conforme'){
       if (!f.notificado.nome.trim()) return erro('Informe o nome de quem está sendo notificado.');
       if (!f.motivo.trim()) return erro('Descreva a irregularidade constatada.');
       if (!f.recomendacoes.trim()) return erro('Descreva a tratativa: o que precisa ser feito.');
@@ -1952,6 +2066,8 @@ async function salvarForm(btn){
         equipe: f.categoria === 'atividade' ? (+f.equipe || 1) : null,
         treinamentos: f.categoria === 'atividade' ? clone(f.treinamentos || []) : null,
         treinoObs: f.categoria === 'atividade' ? (f.treinoObs || '').trim() : '',
+        rac: f.rapido ? clone(f.rac || []) : [], titulo: f.rapido ? (f.titulo || '').trim() : '',
+        origem: antigo ? (antigo.origem || '') : (f.origem || ''),
         status: conf ? 'conforme' : (antigo && antigo.status === 'baixada' ? 'baixada' : 'aberta'),
         baixa: conf ? null : (antigo ? antigo.baixa || null : null)});
     }
@@ -2510,6 +2626,9 @@ async function paginaRegistro(doc, r, cf, primeira){
     {l:'Técnico(s) de segurança', v:nomesInsp(r), span: cat.equip && r.equipamento ? 1 : 2},
   ], 4);
 
+  if (r.titulo || (r.rac || []).length){
+    grade(c, [r.titulo ? {l:'Desvio', v:r.titulo, full:true} : null, (r.rac || []).length ? {l:'RAC associado', v:racTxt(r.rac), full:true} : null, r.origem ? {l:'Escalonado de', v:r.origem + ' (não resolvido no prazo)', full:true} : null].filter(Boolean), 1);
+  }
   if (!conf){
     const n = r.notificado || {};
     const pz = s.k === 'vencida' ? COR.interd : (s.k === 'baixada' ? COR.ok : COR.brand);
@@ -2532,7 +2651,7 @@ async function paginaRegistro(doc, r, cf, primeira){
   } else {
     const baixada = r.status === 'baixada' && r.baixa;
     cartoes(c, [
-      {titulo:'Irregularidade constatada', texto:r.motivo || '-', cor},
+      {titulo: r.categoria === 'desvio' ? 'O que aconteceu' : 'Irregularidade constatada', texto:r.motivo || '-', cor},
       {titulo: baixada ? 'Tratativa exigida' : 'Tratativa: o que deve ser feito', texto:r.recomendacoes || 'A definir com a Segurança do Trabalho.', cor: r.resultado === 'notificacao' ? COR.interv : COR.notif},
       baixada ? {titulo:'Ação corretiva realizada', texto:r.baixa.obs, cor:COR.ok} : null,
     ]);
@@ -2958,7 +3077,15 @@ document.addEventListener('click', async e => {
   if (d.open){ abrirDetalhe(d.open); return; }
   if (d.per){ UI.per = d.per; render(); return; }
   if (d.goto){ UI.tab = 'registros'; Object.assign(UI.f, {per:'tudo', res:'todos', cat:'todas', sit:d.goto, q:''}); render(); window.scrollTo(0,0); return; }
-  if (d.ftipo){ F.tipo = d.ftipo; desenharForm(); return; }
+  if (d.ftipo){
+    if (d.ftipo === 'desvio'){ F.tipo = 'inspecao'; if (!F.rapido){ F.rapido = true; F.categoria = 'desvio'; F.subtipo = F.subtipo && CATS.desvio.subs.includes(F.subtipo) ? F.subtipo : 'Condição insegura'; if (F.resultado === 'conforme'){ F.resultado = 'notificacao'; F.prazo = addDias(hojeISO(), 1); } } }
+    else { F.tipo = d.ftipo; if (d.ftipo === 'inspecao' && F.rapido){ F.rapido = false; F.categoria = ''; F.subtipo = ''; } }
+    desenharForm(); return;
+  }
+  if (d.frac && F){ const n = +d.frac, i = F.rac.indexOf(n); if (i >= 0) F.rac.splice(i, 1); else F.rac.push(n); F.rac.sort((a, b) => a - b); desenharForm(); return; }
+  if (d.fclass && F){ F.subtipo = d.fclass; desenharForm(); return; }
+  if (d.fsug && F){ F.titulo = d.fsug; const el = document.querySelector('[data-k="titulo"]'); if (el) el.value = d.fsug; document.querySelectorAll('[data-fsug]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.fsug === d.fsug))); return; }
+  if (d.agora && F){ F.data = hojeISO(); F.hora = agoraHM(); desenharForm(); return; }
   if (d.fmod){ F.modalidade = d.fmod; desenharForm(); return; }
   if (d.fcat){ if (F.categoria !== d.fcat){ F.categoria = d.fcat; F.subtipo = ''; F.subOutro = ''; F.checklist = {}; } desenharForm(); return; }
   if (d.treino && F){
@@ -2971,7 +3098,7 @@ document.addEventListener('click', async e => {
   if (d.fres){
     const antes = F.resultado; F.resultado = d.fres;
     const R = RES[d.fres];
-    if (d.fres !== 'conforme' && (antes === 'conforme' || !F.prazo)) F.prazo = addDias(hojeISO(), R.prazoPadrao);
+    if (d.fres !== 'conforme' && (antes === 'conforme' || !F.prazo || F.rapido)) F.prazo = addDias(hojeISO(), R.prazoPadrao);
     desenharForm(); return;
   }
   if (d.ppset && F){
@@ -3032,6 +3159,20 @@ document.addEventListener('click', async e => {
       const novo = clone(r); const refs = (novo.baixa && novo.baixa.fotos || []).map(f => f.ref);
       novo.status = 'aberta'; novo.baixa = null;
       try { await salvarReg(novo); await paSyncReg(novo).catch(() => {}); refs.forEach(ref => { if (!paFotoUsada(ref)) apagarFoto(ref); }); toast('Registro reaberto.'); abrirDetalhe(r.id); } catch { toast('Não foi possível reabrir.'); }
+      break;
+    }
+    case 'escalar': {
+      const r = S.reg.find(x => x.id === d.id), prox = r && proximoRes[r.resultado];
+      if (!prox || !(await confirmar(`${r.numero} não foi resolvido? Vai ser criada uma ${RES[prox].nome.toLowerCase()} e ${r.numero} fica encerrado como escalonado.`))) return;
+      try {
+        const novo = Object.assign(clone(r), {id:uid(), numero:proximoNumero(RES[prox].pref), resultado:prox, data:hojeISO(), hora:agoraHM(), prazo: addDias(hojeISO(), RES[prox].prazoPadrao),
+          origem:r.numero, status:'aberta', baixa:null, fotos:[], criadoEm:new Date().toISOString(), atualizadoEm:new Date().toISOString(),
+          motivo: r.motivo + `\n\nNão resolvido no prazo da ${RES[r.resultado].nome.toLowerCase()} ${r.numero}.`});
+        await salvarReg(novo);
+        const velho = Object.assign(clone(r), {status:'baixada', escalonadoPara:novo.numero, baixa:{data:hojeISO(), hora:agoraHM(), obs:`Não resolvido no prazo. Escalonado para ${RES[prox].nome.toLowerCase()} ${novo.numero}.`, por:'Segurança do Trabalho', fotos:[]}, atualizadoEm:new Date().toISOString()});
+        await salvarReg(velho); if (velho.planoId) await paSyncReg(velho).catch(() => {});
+        toast(`${RES[prox].nome} ${novo.numero} criada.`); abrirDetalhe(novo.id);
+      } catch (e) { console.error(e); toast('Não foi possível escalar.'); }
       break;
     }
     case 'excluir': {
