@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0D385B">
+<meta property="og:title" content="Condições inseguras registradas · Segurança do Trabalho">
+<meta property="og:description" content="Acompanhe os registros de condição insegura e o que está sendo feito.">
+<title>Condições inseguras registradas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#EDF0F2;--surface:#fff;--surface2:#F4F6F8;--ink:#1B2733;--muted:#5B6975;--line:#D6DDE2;
+  --brand:#0D385B;--hi:#F2B705;--accent:#F78300;--erro:#C62F28;--ok:#2E8B57;--trat:#1F6FB2;
+  font-family:"Barlow",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.4}
+.top{background:var(--brand);color:#fff;padding:18px max(16px,env(safe-area-inset-left)) 26px;position:relative}
+.top::after{content:"";position:absolute;left:0;right:0;bottom:0;height:7px;background:repeating-linear-gradient(135deg,#1B2733 0 10px,var(--hi) 10px 20px)}
+.wrap{max-width:760px;margin:0 auto}
+.marca{display:flex;align-items:center;gap:12px}
+.marca .lg{background:#fff;border-radius:10px;padding:6px 10px;display:inline-flex}
+.marca img{height:34px;display:block}
+.marca span{font-size:13px;line-height:1.2;color:#C9DAE8}
+h1{font-family:"Barlow Condensed",sans-serif;font-size:32px;line-height:1.05;margin:16px 0 6px;text-wrap:balance}
+.top p{margin:0;color:#D5E3EE;max-width:52ch}
+main{padding:16px max(16px,env(safe-area-inset-left)) 40px}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.kpi{background:var(--surface);border-radius:14px;padding:12px 14px;border-top:4px solid var(--c)}
+.kpi b{display:block;font-family:"Barlow Condensed",sans-serif;font-size:30px;line-height:1;color:var(--c)}
+.kpi span{font-size:13px;color:var(--muted);font-weight:600}
+.seg{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.seg button{font:inherit;font-weight:700;font-size:14px;border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:99px;padding:8px 14px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff}
+.lista{display:grid;gap:10px}
+.item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;background:var(--surface);border:1px solid var(--line);border-left:6px solid var(--pc);border-radius:14px;padding:12px 14px;text-align:left;font:inherit;color:var(--ink);cursor:pointer;width:100%}
+.item:focus-visible,.seg button:focus-visible,.btn:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.chips{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:6px}
+.chip{font-size:12px;font-weight:700;border-radius:99px;padding:3px 9px;background:var(--surface2);color:var(--muted)}
+.st-nova{background:#FFF1E0;color:#B85F00}.st-tratativa{background:#E3EEF8;color:var(--trat)}.st-encerrada{background:#E3F2EA;color:var(--ok)}
+.pot{background:color-mix(in srgb,var(--pc) 13%,transparent);color:var(--pc)}
+.item strong{display:block;font-size:15.5px;line-height:1.3}
+.item small{display:block;color:var(--muted);font-size:13px;margin-top:4px}
+.thumb{width:64px;height:64px;border-radius:10px;object-fit:cover;background:var(--surface2)}
+.vazio{background:var(--surface);border-radius:14px;padding:22px;text-align:center;color:var(--muted)}
+.modal{position:fixed;inset:0;background:rgba(10,20,30,.7);z-index:20;display:flex;align-items:flex-end;justify-content:center}
+.modal .cx{background:var(--surface);width:min(720px,100%);max-height:92vh;overflow:auto;border-radius:18px 18px 0 0;padding:18px max(16px,env(safe-area-inset-left)) calc(20px + env(safe-area-inset-bottom))}
+@media (min-width:700px){.modal{align-items:center}.modal .cx{border-radius:18px}}
+.cx h2{margin:0;font-family:"Barlow Condensed",sans-serif;font-size:26px}
+.kv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 16px;margin:14px 0}
+.kv div span{display:block;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.kv div b{font-size:15px}
+.lbl{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:16px 0 6px}
+.txt{background:var(--surface2);border-radius:10px;padding:10px 12px;white-space:pre-wrap}
+.fotos{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}
+.fotos img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;display:block}
+.vid{position:relative;border:0;padding:0;border-radius:10px;overflow:hidden;background:#0b1620;cursor:pointer;display:block;width:100%;aspect-ratio:16/10}
+.vid img{width:100%;height:100%;object-fit:cover;opacity:.75}
+.vid span{position:absolute;inset:auto auto 10px 10px;background:rgba(0,0,0,.65);color:#fff;font-weight:700;font-size:14px;padding:6px 12px;border-radius:99px}
+video{width:100%;border-radius:10px;background:#000;display:block;max-height:65vh}
+.btn{font:inherit;font-weight:700;font-size:16px;border:0;border-radius:12px;padding:13px;width:100%;background:var(--surface2);color:var(--ink);cursor:pointer;margin-top:16px}
+.trat{border-left:4px solid var(--trat);background:#EEF4FA;border-radius:10px;padding:10px 12px}
+.oculto{display:none!important}
+.rod{text-align:center;color:var(--muted);font-size:13px;margin-top:18px}
+.rod a{color:var(--brand);font-weight:700}
+@media (max-width:420px){.kpi b{font-size:26px}.thumb{width:54px;height:54px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <div class="marca"><span class="lg"><img src="logo-concremat.png" alt="Concremat"></span><span>Segurança do Trabalho<br>Britagem · Serra Norte</span></div>
+  <h1>Condições inseguras registradas</h1>
+  <p>Acompanhe o que foi registrado e o que está sendo feito. Página somente para leitura; os nomes de quem registrou ficam protegidos.</p>
+</div></header>
+<main><div class="wrap">
+  <div class="kpis" id="kpis"></div>
+  <div class="seg" role="group" aria-label="Situação" id="seg"></div>
+  <div class="lista" id="lista"><div class="vazio">Carregando…</div></div>
+  <p class="rod">Viu um risco? <a href="condicao.html">Registre aqui</a> · Emergência: CECOM 0800 285 0193 · rádio faixa 03</p>
+</div></main>
+<div class="modal oculto" id="md" role="dialog" aria-modal="true" aria-labelledby="mdT"><div class="cx" id="mdCx"></div></div>
+
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+<script>
+"use strict";
+const CFG = {"apiKey":"AIzaSyBr5RUesMJBhKWOepHI6QK-PkXIIMctXeU","authDomain":"seguranca-concremat.firebaseapp.com","projectId":"seguranca-concremat","storageBucket":"seguranca-concremat.firebasestorage.app","messagingSenderId":"448785550205","appId":"1:448785550205:web:3e0b78fdef40581e8b1a14"};
+const $ = s => document.querySelector(s);
+const esc = t => String(t == null ? '' : t).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const POT = {fatalidade:['Fatalidade','#6E0B0B'], vida:['Vida mudada','#C62F28'], afastamento:['Lesão com afastamento','#D9571A'], leve:['Lesão leve','#C77F00'], material:['Dano material','#1F6FB2'], ambiental:['Desvio ambiental','#2E8B57'], outro:['Outro','#5B6975']};
+const ST = {nova:'Recebida', tratativa:'Em tratativa', encerrada:'Resolvida'};
+const TIPO = {condicao:'Condição insegura', ato:'Ato inseguro', quase:'Quase acidente'};
+const dataBR = d => d ? d.split('-').reverse().join('/') : '';
+const mmss = t => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, '0')}`;
+let lista = [], filtro = 'todas', fs = null;
+try { firebase.initializeApp(CFG); fs = firebase.firestore(); } catch (e) { console.error(e); }
+
+function desenha(){
+  const n = s => lista.filter(r => (r.status || 'nova') === s).length;
+  $('#kpis').innerHTML = `<div class="kpi" style="--c:var(--brand)"><b>${lista.length}</b><span>Registros</span></div><div class="kpi" style="--c:var(--accent)"><b>${n('nova') + n('tratativa')}</b><span>Em andamento</span></div><div class="kpi" style="--c:var(--ok)"><b>${n('encerrada')}</b><span>Resolvidas</span></div>`;
+  $('#seg').innerHTML = [['todas','Todas'],['abertas','Em andamento'],['encerrada','Resolvidas']].map(([k, t]) => `<button type="button" aria-pressed="${filtro === k}" data-f="${k}">${t}</button>`).join('');
+  const l = lista.filter(r => filtro === 'todas' ? true : filtro === 'abertas' ? r.status !== 'encerrada' : r.status === 'encerrada');
+  $('#lista').innerHTML = !l.length ? '<div class="vazio">Nenhum registro aqui ainda.</div>' : l.map(r => {
+    const [pn, pc] = POT[r.potencial] || POT.outro, st = r.status || 'nova';
+    const d = (r.descricao || '').length > 130 ? r.descricao.slice(0, 127) + '…' : (r.descricao || '');
+    const th = (r.fotos && r.fotos[0]) || (r.videos && r.videos[0] && r.videos[0].thumb) || '';
+    return `<button class="item" style="--pc:${pc}" data-id="${esc(r.id)}"><span><span class="chips"><span class="chip st-${st}">${ST[st] || st}</span><span class="chip pot" style="--pc:${pc}">${esc(pn)}</span></span><strong>${esc(d)}</strong><small>${esc(r.local)} · ${dataBR(r.data)} ${esc(r.hora)} · ${esc(r.autor)}${r.videos && r.videos.length ? ' · ▶ vídeo' : ''}</small></span>${th ? `<img class="thumb" src="${esc(th)}" alt="">` : '<span></span>'}</button>`;
+  }).join('');
+}
+function abre(id){
+  const r = lista.find(x => x.id === id); if (!r) return;
+  const [pn, pc] = POT[r.potencial] || POT.outro, st = r.status || 'nova';
+  $('#mdCx').innerHTML = `<div class="chips"><span class="chip st-${st}">${ST[st] || st}</span><span class="chip pot" style="--pc:${pc}">${esc(pn)}</span><span class="chip">${esc(TIPO[r.tipo] || '')}</span></div>
+    <h2 id="mdT">${esc(r.protocolo)}</h2>
+    <div class="kv"><div><span>Data e hora</span><b>${dataBR(r.data)} ${esc(r.hora)}</b></div><div><span>Local</span><b>${esc(r.local)}</b></div><div><span>Empresa</span><b>${esc(r.empresa)}</b></div><div><span>Registrado por</span><b>${esc(r.autor)}</b></div></div>
+    <div class="lbl">O que aconteceu</div><div class="txt">${esc(r.descricao || '-')}</div>
+    ${r.sugestao ? `<div class="lbl">Sugestão de melhoria</div><div class="txt">${esc(r.sugestao)}</div>` : ''}
+    ${r.acaoImediata ? `<div class="lbl">Ação imediata</div><div class="txt">${esc(r.acaoImediata)}</div>` : ''}
+    ${r.fotos && r.fotos.length ? `<div class="lbl">Fotos</div><div class="fotos">${r.fotos.map((f, i) => `<a href="${esc(f)}" target="_blank" rel="noopener"><img src="${esc(f)}" alt="Foto ${i + 1}"></a>`).join('')}</div>` : ''}
+    ${r.videos && r.videos.length ? `<div class="lbl">Vídeos</div><div style="display:grid;gap:8px">${r.videos.map((v, i) => `<div id="vb_${esc(v.id)}"><button type="button" class="vid" data-vid="${i}" aria-label="Assistir vídeo ${i + 1}">${v.thumb ? `<img src="${esc(v.thumb)}" alt="">` : ''}<span>▶ Toque para carregar · ${Math.round(v.dur || 0)} s</span></button></div>`).join('')}</div>` : ''}
+    <div class="lbl" style="color:var(--trat)">O que está sendo feito</div>
+    <div class="trat">${r.tratativa ? esc(r.tratativa) : st === 'nova' ? 'Recebida pela Segurança do Trabalho. A tratativa será definida em breve.' : 'Em análise pela Segurança do Trabalho.'}${r.prazo && st !== 'encerrada' ? `<br><small style="color:var(--muted)">Prazo: ${dataBR(r.prazo)}</small>` : ''}${r.encerradaEm ? `<br><small style="color:var(--ok);font-weight:700">Resolvida em ${new Date(r.encerradaEm).toLocaleDateString('pt-BR')}</small>` : ''}</div>
+    <button class="btn" type="button" id="fecha">Fechar</button>`;
+  $('#md').dataset.id = id; $('#md').classList.remove('oculto'); document.body.style.overflow = 'hidden'; $('#fecha').focus();
+}
+function fecha(){ $('#md').classList.add('oculto'); document.body.style.overflow = ''; }
+async function carregaVideo(r, i){
+  const v = r.videos[i], box = document.getElementById('vb_' + v.id); if (!box) return;
+  box.innerHTML = '<div class="txt">Carregando vídeo…</div>';
+  try {
+    const partes = [];
+    for (let n = 0; n < (v.tot || 1); n++){ const d = await fs.collection('ciMidia').doc(`${v.id}_${n}`).get(); if (!d.exists) throw new Error('faltando'); partes.push(d.data().b64 || ''); box.innerHTML = `<div class="txt">Carregando vídeo… ${Math.round((n + 1) / (v.tot || 1) * 100)}%</div>`; }
+    const url = partes.join(''), bin = atob(url.split(',')[1]), arr = new Uint8Array(bin.length); for (let k = 0; k < bin.length; k++) arr[k] = bin.charCodeAt(k);
+    const bu = URL.createObjectURL(new Blob([arr], {type: v.tipo || 'video/mp4'}));
+    box.innerHTML = `<video controls playsinline src="${bu}"></video>${v.fim ? `<small style="color:var(--muted)">Trecho marcado: ${mmss(v.ini || 0)} a ${mmss(v.fim)}</small>` : ''}`;
+    const ve = box.querySelector('video'); ve.addEventListener('loadedmetadata', () => { try { ve.currentTime = v.ini || 0; } catch {} }, {once: true});
+    if (v.fim) ve.addEventListener('timeupdate', () => { if (ve.currentTime > v.fim + .2 && !ve.dataset.livre){ ve.pause(); ve.dataset.livre = '1'; } });
+  } catch (e) { console.error(e); box.innerHTML = '<div class="txt">Não foi possível carregar o vídeo agora.</div>'; }
+}
+document.addEventListener('click', e => {
+  const f = e.target.closest('[data-f]'); if (f){ filtro = f.dataset.f; desenha(); return; }
+  const it = e.target.closest('.item[data-id]'); if (it){ abre(it.dataset.id); return; }
+  const vb = e.target.closest('[data-vid]'); if (vb){ const r = lista.find(x => x.id === $('#md').dataset.id); if (r) carregaVideo(r, +vb.dataset.vid); return; }
+  if (e.target.id === 'fecha' || e.target.id === 'md') fecha();
+});
+document.addEventListener('keydown', e => { if (e.key === 'Escape') fecha(); });
+if (fs){
+  fs.collection('condicoesPub').onSnapshot(sn => {
+    lista = sn.docs.map(d => Object.assign({id: d.id}, d.data())).sort((a, b) => (b.criadoEm || 0) - (a.criadoEm || 0)); desenha();
+  }, e => { console.error(e); $('#lista').innerHTML = '<div class="vazio">A consulta ainda não está liberada. Avise a Segurança do Trabalho.</div>'; });
+} else $('#lista').innerHTML = '<div class="vazio">Sem conexão. Verifique a internet.</div>';
+</script>
+</body>
+</html>
