@@ -4388,12 +4388,20 @@ function ciPublico(r){
     tratativa: r.tratativa || '', prazo: r.prazo || '', encerradaEm: r.encerradaEm || null, criadoEm: r.criadoEm || 0};
 }
 const ciHash = o => { const t = JSON.stringify(o); let h = 0; for (let i = 0; i < t.length; i += 7) h = (h * 31 + t.charCodeAt(i) + t.length) | 0; return h + ':' + t.length; };
-async function ciSincPublico(){
-  if (!CI.ok || !CI.pubOk || CI.sincronizando || !S.db) return; CI.sincronizando = true;
+async function ciSincPublico(forcar){
+  if (!S.db || CI.sincronizando) return;
+  if (!forcar && (!CI.ok || !CI.pubOk)) return;
+  if (!CI.lista || !CI.lista.length){ if (forcar) toast('Nenhum registro carregado no painel ainda. Entre com sua conta e tente de novo.'); return; }
+  CI.sincronizando = true; let n = 0;
   try {
-    for (const r of CI.lista){ const p = ciPublico(r), h = ciHash(p); if (CI.pub[r.id] !== h){ await S.db.doc('condicoesPub/' + r.id).set(Object.assign(p, {hash: h})); CI.pub[r.id] = h; } }
+    for (const r of CI.lista){ const p = ciPublico(r), h = ciHash(p); if (forcar || CI.pub[r.id] !== h){ await S.db.doc('condicoesPub/' + r.id).set(Object.assign(p, {hash: h})); CI.pub[r.id] = h; n++; } }
     const ids = new Set(CI.lista.map(r => r.id)); for (const id of Object.keys(CI.pub)) if (!ids.has(id)){ await S.db.doc('condicoesPub/' + id).delete().catch(() => {}); delete CI.pub[id]; }
-  } catch (e) { console.warn('cópia pública', e); } finally { CI.sincronizando = false; }
+    CI.pubErro = '';
+    if (forcar) toast(n + ' registro(s) publicados na consulta.');
+  } catch (e) {
+    console.warn('cópia pública', e); CI.pubErro = (e && e.code) || 'erro';
+    toast(CI.pubErro === 'permission-denied' ? 'A consulta foi bloqueada pelas regras do Firebase. Publique as regras novas (condicoesPub).' : 'Não consegui publicar na consulta (' + CI.pubErro + ').');
+  } finally { CI.sincronizando = false; if (typeof render === 'function') render(); }
 }
 function ciAssinar(db){
   if (CI.sub) return; CI.sub = true; CI.pub = {};
@@ -4401,7 +4409,7 @@ function ciAssinar(db){
     CI.lista = sn.docs.map(d => Object.assign({id:d.id}, clone(d.data()))).sort((a, b) => (b.criadoEm || 0) - (a.criadoEm || 0));
     CI.ok = true; CI.erro = ''; if (typeof render === 'function') render(); ciSincPublico();
   }, e => { CI.ok = true; CI.erro = (e && e.code) || 'erro'; if (typeof render === 'function') render(); });
-  db.collection('condicoesPub').onSnapshot(sn => { CI.pub = {}; sn.docs.forEach(d => CI.pub[d.id] = (d.data() || {}).hash || ''); CI.pubOk = true; ciSincPublico(); }, () => {});
+  db.collection('condicoesPub').onSnapshot(sn => { CI.pub = {}; sn.docs.forEach(d => CI.pub[d.id] = (d.data() || {}).hash || ''); CI.pubOk = true; ciSincPublico(); }, () => { CI.pubOk = true; ciSincPublico(); });
 }
 function ciQR(){
   if (!window.qrcode) return null;
@@ -4463,6 +4471,7 @@ function viewCondicoes(){
     <button class="btn" data-ciact="cartoes">${icoPDF()} 4 por folha</button>
     <a class="btn" href="${esc(CI_URL)}" target="_blank" rel="noopener">Abrir formulário</a>
     <button class="btn" data-ciact="copiarpub">Copiar link de consulta</button>
+    <button class="btn" data-ciact="publicar">Atualizar consulta agora</button>
     ${L.length ? `<button class="btn" data-ciact="relatorio">${icoPDF()} Relatório</button>` : ''}
   </div>
   <div class="kpis ci-kpis" style="margin:0 0 12px">
@@ -4670,6 +4679,7 @@ document.addEventListener('click', async e => {
     case 'copiar':
       try { await navigator.clipboard.writeText(CI_URL); toast('Link copiado. Pode mandar no grupo.'); } catch { toast(CI_URL); }
       return;
+    case 'publicar': ciSincPublico(true); return;
     case 'copiarpub':
       try { await navigator.clipboard.writeText(CI_PUB_URL); toast('Link de consulta copiado. Só leitura, com nomes protegidos.'); } catch { toast(CI_PUB_URL); }
       return;
