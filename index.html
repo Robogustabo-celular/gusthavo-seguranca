@@ -2504,7 +2504,7 @@ async function fotosFluxo(c, fotos, titulo, cor, sigH){
 }
 function assinaturas(c, pessoas){
   const d = c.doc;
-  const lista = pessoas.filter(p => p && p.nome);
+  const lista = pessoas.filter(p => p && (p.nome || p.rotulo));
   if (!lista.length) return;
   c.ensure(24); c.y += 4;
   const w = 78;
@@ -2513,7 +2513,7 @@ function assinaturas(c, pessoas){
     const y = c.y + 12;
     d.setDrawColor(120,130,140); d.setLineWidth(0.3); d.line(x, y, x + w, y);
     d.setFont('helvetica','bold'); d.setFontSize(9); d.setTextColor(27,39,51);
-    d.text(d.splitTextToSize(TX(p.nome), w)[0], x + w/2, y + 4.5, {align:'center'});
+    d.text(d.splitTextToSize(TX(p.nome || p.rotulo), w)[0], x + w/2, y + 4.5, {align:'center'});
     d.setFont('helvetica','normal'); d.setFontSize(7.5); d.setTextColor(91,105,117);
     d.text(d.splitTextToSize(TX(p.cargo || ''), w)[0], x + w/2, y + 8.4, {align:'center'});
   });
@@ -2521,7 +2521,7 @@ function assinaturas(c, pessoas){
 }
 const sigAltura = n => n ? Math.ceil(n / 3) * 17 + 3 : 0;
 function assinaturasRodape(c, pessoas){
-  const lista = pessoas.filter(p => p && p.nome);
+  const lista = pessoas.filter(p => p && (p.nome || p.rotulo));
   if (!lista.length) return;
   const H = sigAltura(lista.length);
   if (c.y > BOT - H) c.quebra();
@@ -2536,7 +2536,7 @@ function assinaturasRodape(c, pessoas){
       const x = cols === 1 ? M + (CW - w) / 2 : M + j * (w + gap);
       d.setDrawColor(130,140,150); d.setLineWidth(0.3); d.line(x, y + 8, x + w, y + 8);
       d.setFont('helvetica','bold'); d.setFontSize(8.6); d.setTextColor(27,39,51);
-      d.text(d.splitTextToSize(TX(p.nome), w)[0], x + w/2, y + 11.8, {align:'center'});
+      d.text(d.splitTextToSize(TX(p.nome || p.rotulo), w)[0], x + w/2, y + 11.8, {align:'center'});
       d.setFont('helvetica','normal'); d.setFontSize(7); d.setTextColor(91,105,117);
       d.text(d.splitTextToSize(TX(p.cargo || ''), w)[0], x + w/2, y + 15, {align:'center'});
     });
@@ -2590,7 +2590,7 @@ async function paginaRegistro(doc, r, cf, primeira){
   const sub = [cf.unidade, r.local ? 'Local: ' + r.local : '', dss ? '' : CATS[r.categoria].nome].filter(Boolean).join(' | ') || 'Segurança do Trabalho';
   const c = mkCtx(doc, cf, r.numero, cor);
   c.y = cabecalho(doc, cf, titulo, sub, r.numero, cor, listrada(r), `${fmtData(r.data)} às ${r.hora}`);
-  const pessoas = pessoasAssinatura(r);
+  const pessoas = dss ? pessoasAssinatura(r) : [{rotulo:'Segurança do Trabalho'}];
   if (dss){
     blocoDSS(c, r);
     cartoes(c, [{titulo:'O que foi abordado', texto:r.descricao, cor}]);
@@ -2676,9 +2676,7 @@ async function paginaRegistro(doc, r, cf, primeira){
   if (r.status === 'baixada' && r.baixa){
     grupos.push({titulo:'Depois: evidências da correção', fotos:r.baixa.fotos, cor:COR.ok});
   }
-  if (!conf && r.notificado && r.notificado.nome){
-    pessoas.push({nome:r.notificado.nome, cargo:`${r.resultado === 'interdicao' ? 'Responsável' : 'Notificado'} (ciente)${r.notificado.funcao ? ' - ' + r.notificado.funcao : ''}`});
-  }
+  if (!conf) pessoas.push({rotulo:`${r.resultado === 'interdicao' ? 'Responsável' : 'Notificado'} (ciente)`});
   if (pp){
     const lista = ppLista(r);
     lista.map(eq => eq.operador).filter((o, i, a) => o && a.indexOf(o) === i).slice(0, 3).forEach(o => pessoas.push({nome:o, cargo:'Operador do equipamento'}));
